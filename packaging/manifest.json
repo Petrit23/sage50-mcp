@@ -1,0 +1,54 @@
+{
+  "manifest_version": "0.3",
+  "name": "sage50-mcp",
+  "display_name": "Sage 50 (read-only)",
+  "version": "0.0.0",
+  "description": "Ask Claude about your Sage 50 Accounts (UK & Ireland): who owes you money, sales, stock, orders and VAT. Read-only.",
+  "long_description": "Connects Claude to Sage 50 Accounts on this PC through Sage's own ODBC driver. Answers questions about debtors and creditors, sales and purchases, stock levels, open orders, Irish VAT periods and more, straight from your Sage data. It can't change anything in Sage: the driver is read-only, the connection is opened read-only, and free-form queries are limited to SELECT. Not made or endorsed by Sage.",
+  "author": { "name": "Petrit Krasniqi", "url": "https://github.com/Petrit23" },
+  "repository": { "type": "git", "url": "https://github.com/Petrit23/sage50-mcp" },
+  "homepage": "https://github.com/Petrit23/sage50-mcp",
+  "documentation": "https://github.com/Petrit23/sage50-mcp#readme",
+  "support": "https://github.com/Petrit23/sage50-mcp/issues",
+  "license": "FSL-1.1-MIT",
+  "keywords": ["sage", "sage 50", "accounting", "ireland", "vat", "odbc"],
+  "server": {
+    "type": "binary",
+    "entry_point": "python/python.exe",
+    "mcp_config": {
+      "command": "${__dirname}/python/python.exe",
+      "args": ["-X", "utf8", "-m", "sage50_mcp"],
+      "env": {
+        "SAGE50_DSN": "${user_config.sage_dsn}",
+        "SAGE50_USER": "${user_config.sage_user}",
+        "SAGE50_PASSWORD": "${user_config.sage_password}"
+      }
+    }
+  },
+  "user_config": {
+    "sage_user": {
+      "type": "string",
+      "title": "Sage username",
+      "description": "The Sage 50 user to log in as. A separate user just for Claude is best (Settings > Access Rights), not linked to a Sage account login.",
+      "required": true
+    },
+    "sage_password": {
+      "type": "string",
+      "title": "Sage password",
+      "description": "That user's Sage password (leave blank if it has none).",
+      "sensitive": true,
+      "required": false
+    },
+    "sage_dsn": {
+      "type": "string",
+      "title": "Sage data source (optional)",
+      "description": "Leave blank to use this PC's Sage data source automatically. Only needed if the PC has more than one, e.g. SageLine50v32.",
+      "default": "",
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": ["win32"]
+  },
+  "tools_generated": true
+}

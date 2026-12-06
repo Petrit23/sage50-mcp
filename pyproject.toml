@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sage50-mcp"
+version = "0.1.0"
+description = "Read-only MCP server for Sage 50 Accounts (UK & Ireland): ask Claude about debtors, sales, stock, orders and VAT straight from your Sage data."
+readme = "README.md"
+license = "FSL-1.1-MIT"
+license-files = ["LICENSE.md"]
+requires-python = ">=3.11"
+keywords = ["mcp", "sage", "sage 50", "accounting", "odbc", "ireland", "vat", "claude"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: Microsoft :: Windows",
+  "Intended Audience :: Financial and Insurance Industry",
+  "Topic :: Office/Business :: Financial :: Accounting",
+]
+dependencies = [
+  "mcp>=2.3,<3",
+  "pyodbc>=5.1; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+odbc = ["pyodbc>=5.1"]
+dev = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://github.com/Petrit23/sage50-mcp"
+Repository = "https://github.com/Petrit23/sage50-mcp"
+Issues = "https://github.com/Petrit23/sage50-mcp/issues"
+
+[project.scripts]
+sage50-mcp = "sage50_mcp.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sage50_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

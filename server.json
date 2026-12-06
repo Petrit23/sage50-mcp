@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Petrit23/sage50-mcp",
+  "description": "Read-only Sage 50 Accounts (UK & Ireland): debtors, sales, stock, orders and Irish VAT.",
+  "repository": {
+    "url": "https://github.com/Petrit23/sage50-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "sage50-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SAGE50_USER",
+          "description": "Sage 50 username to log in as",
+          "isRequired": true
+        },
+        {
+          "name": "SAGE50_PASSWORD",
+          "description": "That user's Sage password (blank if none)",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "SAGE50_DSN",
+          "description": "Sage ODBC data source, e.g. SageLine50v32 (auto-detected if the PC has only one)",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}
