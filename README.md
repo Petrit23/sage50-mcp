@@ -1,5 +1,7 @@
 # Sage 50 MCP
 
+[![CI](https://github.com/Petrit23/sage50-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Petrit23/sage50-mcp/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/sage50-mcp?label=PyPI)](https://pypi.org/project/sage50-mcp/) [![Glama MCP server](https://glama.ai/mcp/servers/Petrit23/sage50-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Petrit23/sage50-mcp)
+
 **Ask Claude about your Sage 50 accounts in plain English. Read-only, runs on your own PC.**
 
 <!-- mcp-name: io.github.Petrit23/sage50-mcp -->
