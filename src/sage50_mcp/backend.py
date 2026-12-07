@@ -174,7 +174,8 @@ class OdbcBackend(Backend):
             try:
                 import pyodbc
             except ImportError as exc:  # pragma: no cover - Windows only
-                raise BackendError("pyodbc isn't installed. Install with: pip install 'sage50-mcp[odbc]'") from exc
+                raise BackendError(f"pyodbc couldn't be loaded ({exc}). For a pip install: pip install pyodbc. "
+                                   "For the Claude extension, reinstall the latest .mcpb.") from exc
             try:
                 self._cnxn = pyodbc.connect(self.connection_string, readonly=True, autocommit=True,
                                             timeout=self.timeout)

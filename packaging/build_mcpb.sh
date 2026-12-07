@@ -31,7 +31,16 @@ rm -rf "$WORK/dist" "$WORK/wheels"
 sp="$b/python/Lib/site-packages"
 mkdir -p "$sp"
 for w in "$WORK"/wheels/*.whl "$WORK"/dist/*.whl; do unzip -q -o "$w" -d "$sp"; done
-rm -rf "$sp"/*.data
+# A wheel's <name>.data/platlib and purelib belong in site-packages itself (pyodbc ships its
+# delvewheel-bundled msvcp140-<hash>.dll there); the rest (scripts, headers) isn't needed.
+for d in "$sp"/*.data; do
+  [ -d "$d" ] || continue
+  for sub in platlib purelib; do
+    [ -d "$d/$sub" ] && cp -r "$d/$sub/." "$sp/"
+  done
+  rm -rf "$d"
+done
+ls "$sp"/msvcp140-*.dll >/dev/null  # fail the build if pyodbc's bundled C++ runtime went missing
 
 python3 - "$ROOT/packaging/manifest.json" "$b/manifest.json" "$VERSION" <<'PY'
 import json, sys
