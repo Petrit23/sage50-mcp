@@ -228,5 +228,7 @@ def _explain_odbc_error(exc: Exception) -> str:
     if "find all files" in text.lower() or "08001" in text:
         hints.append("The DSN's Data Path is wrong: it must end in ACCDATA (Sage KB 230619135150357).")
     if re.search(r"password|logon|login|user", text, re.I):
-        hints.append("Check the Sage username and password (the same ones you log into Sage 50 with).")
+        from .config import describe_login
+        hints.append("Check the Sage username and password (the same ones you log into Sage 50 with). "
+                     f"This server tried: {describe_login()}.")
     return text[:400] + ("\n" + " ".join(hints) if hints else "")

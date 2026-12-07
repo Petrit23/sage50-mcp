@@ -109,3 +109,12 @@ def test_dsn_autodetect(monkeypatch):
     fake.dataSources = lambda: {"SageLine50v32": "Sage Line 50 v32", "SageDemo64": "Sage Line 50 v32"}
     with pytest.raises(config.DsnChoiceNeeded, match="more than one"):
         config.connection_string()
+
+
+def test_unfilled_extension_placeholders_are_blank(monkeypatch):
+    monkeypatch.delenv("SAGE50_CONNECTION_STRING", raising=False)
+    monkeypatch.setenv("SAGE50_DSN", "SageDemo64")
+    monkeypatch.setenv("SAGE50_USER", "MANAGER")
+    monkeypatch.setenv("SAGE50_PASSWORD", "${user_config.sage_password}")
+    assert config.connection_string() == "DSN=SageDemo64;UID=MANAGER;PWD=;"
+    assert config.describe_login() == "data source=SageDemo64, user=MANAGER, password=blank"

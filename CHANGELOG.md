@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.1 (unreleased)
+## 0.1.2 (unreleased)
 
 - 14 read-only tools over Sage 50 Accounts (UK & Ireland) via Sage's ODBC driver: company info,
   account search and detail, aged debtors/creditors, transactions, invoices, sales and purchase

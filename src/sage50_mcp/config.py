@@ -32,11 +32,26 @@ class DsnChoiceNeeded(RuntimeError):
     pass
 
 
+def env(name: str) -> str:
+    """Environment value, treating an unfilled Claude extension placeholder (${user_config.x}) as empty.
+    Optional extension settings left blank can arrive as the literal placeholder text."""
+    value = os.environ.get(name, "")
+    return "" if value.strip().startswith("${") else value
+
+
+def describe_login() -> str:
+    """What the server will log in with, minus the password, for error messages."""
+    if os.environ.get("SAGE50_CONNECTION_STRING"):
+        return "using SAGE50_CONNECTION_STRING"
+    return (f"data source={env('SAGE50_DSN') or '(auto)'}, user={env('SAGE50_USER') or '(none)'}, "
+            f"password={'set' if env('SAGE50_PASSWORD') else 'blank'}")
+
+
 def connection_string() -> str | None:
     if cs := os.environ.get("SAGE50_CONNECTION_STRING"):
         return cs
-    dsn = (os.environ.get("SAGE50_DSN") or "").strip()
-    if not dsn and os.environ.get("SAGE50_USER"):
+    dsn = env("SAGE50_DSN").strip()
+    if not dsn and env("SAGE50_USER"):
         found = find_sage_dsns()
         if len(found) == 1:
             dsn = next(iter(found))
@@ -52,11 +67,11 @@ def connection_string() -> str | None:
     if not dsn:
         return None
     parts = [f"DSN={dsn}"]
-    if user := os.environ.get("SAGE50_USER"):
+    if user := env("SAGE50_USER").strip():
         parts.append(f"UID={user}")
         # Always send PWD with a user: Sage rejects a login with no PWD even when the password is blank,
         # and PowerShell can't set an environment variable to an empty string.
-        parts.append(f"PWD={os.environ.get('SAGE50_PASSWORD', '')}")
+        parts.append(f"PWD={env('SAGE50_PASSWORD')}")
     return ";".join(parts) + ";"
 
 
