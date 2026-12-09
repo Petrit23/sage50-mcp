@@ -1,6 +1,6 @@
 # Sage 50 MCP
 
-[![CI](https://github.com/Petrit23/sage50-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Petrit23/sage50-mcp/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/sage50-mcp?label=PyPI)](https://pypi.org/project/sage50-mcp/) [![Glama MCP server](https://glama.ai/mcp/servers/Petrit23/sage50-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Petrit23/sage50-mcp)
+[![CI](https://github.com/Petrit23/sage50-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Petrit23/sage50-mcp/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/sage50-mcp?label=PyPI)](https://pypi.org/project/sage50-mcp/) [![Glama MCP server](https://glama.ai/mcp/servers/Petrit23/sage50-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Petrit23/sage50-mcp) [![HOL Guard catalog](https://img.shields.io/badge/HOL_Guard-listed-0B6E4F)](https://github.com/hashgraph-online/hol-guard/blob/main/contributions/mcp-servers/mcp.sage50.json)
 
 **Ask Claude about your Sage 50 accounts in plain English. Read-only, runs on your own PC.**
 
